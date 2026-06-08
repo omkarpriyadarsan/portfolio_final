@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Omkar Priyadarsan | Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+
+  <canvas id="networkCanvas"></canvas>
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-outline" id="cursorOutline"></div>
+
+  <!-- LOADER -->
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <div class="loader-ring"></div>
+      <div class="loader-text">
+        <span class="mono">INITIALIZING</span>
+        <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
+        <span class="loader-pct" id="loaderPct">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-logo"><span class="glitch" data-text="OP">OP</span></div>
+    <ul class="nav-links">
+      <li><a href="#home" class="nav-link">Home</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#skills" class="nav-link">Skills</a></li>
+      <li><a href="#projects" class="nav-link">Projects</a></li>
+      <li><a href="#certifications" class="nav-link">Certifications</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <p class="hero-greeting mono reveal">HELLO, WORLD — I AM</p>
+      <h1 class="hero-name reveal-delay-1">
+        <span class="glitch-big" data-text="OMKAR">OMKAR</span>
+        <span class="glitch-big accent" data-text="PRIYADARSAN">PRIYADARSAN</span>
+      </h1>
+      <div class="hero-roles reveal-delay-2">
+        <span class="role-prefix mono">// </span>
+        <span class="type-text" id="typeText"></span>
+        <span class="type-cursor">|</span>
+      </div>
+      <p class="hero-bio reveal-delay-3">
+        Crafting cutting-edge digital experiences at the intersection of <span class="accent-text">technology</span> & <span class="accent-text">creativity</span>.
+      </p>
+      <div class="hero-cta reveal-delay-4">
+        <a href="#projects" class="btn btn-primary"><span>View Projects</span><i class="fas fa-arrow-right"></i></a>
+        <a href="#contact" class="btn btn-outline"><span>Hire Me</span></a>
+      </div>
+      <div class="hero-socials reveal-delay-4">
+        <a href="https://github.com/omkarpriyadarsan" target="_blank" class="social-link" id="githubLink"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/omkar-priyadarsan-58b224309" target="_blank" class="social-link" id="linkedinLink"><i class="fab fa-linkedin-in"></i></a>
+        <a href="mailto:omkarpriyadarsan2@gmail.com" class="social-link"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+    <div class="hero-visual reveal-delay-2">
+      <div class="photo-container">
+        <div class="photo-ring ring-1"></div>
+        <div class="photo-ring ring-2"></div>
+        <div class="photo-ring ring-3"></div>
+        <div class="photo-hexagon">
+          <img src="image1.jpeg" alt="Omkar Priyadarsan" class="profile-photo" id="profilePhoto"/>
+          <div class="photo-placeholder" id="photoPlaceholder">
+            <i class="fas fa-user"></i>
+            <span class="mono" style="font-size:0.65rem;margin-top:8px;opacity:0.6;">your-photo.jpg</span>
+          </div>
+        </div>
+        <div class="photo-badge"><span class="mono">AVAILABLE</span><span class="badge-dot"></span></div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <span class="mono">SCROLL</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section about" id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-num mono">01.</span>
+        <h2 class="section-title">About Me</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="about-grid">
+        <div class="about-text scroll-reveal">
+          <p>I'm a <span class="accent-text">passionate developer</span> and tech enthusiast who loves building elegant, high-performance applications that solve real-world problems. With a strong foundation in both frontend and backend technologies, I bring ideas to life with clean code and creative thinking.</p>
+          <p>When I'm not coding, you'll find me exploring new frameworks, contributing to open source, or sharpening my problem-solving skills through competitive programming.</p>
+          <div class="about-stats">
+            <div class="stat-card">
+              <span class="stat-num" data-target="10">0</span><span class="stat-plus">+</span>
+              <span class="stat-label mono">Projects</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num" data-target="2">0</span><span class="stat-plus">+</span>
+              <span class="stat-label mono">Years Exp.</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num" data-target="4">0</span><span class="stat-plus"></span>
+              <span class="stat-label mono">Certifications</span>
+            </div>
+          </div>
+          <div class="about-links">
+            <a href="Omkar_Priyadarsan_CV.pdf" download="Omkar_Priyadarsan_CV.pdf" class="btn btn-primary btn-sm">
+              <i class="fas fa-download"></i> Download CV
+            </a>
+          </div>
+        </div>
+        <div class="about-decoration scroll-reveal">
+          <div class="deco-grid">
+            <div class="deco-card"><i class="fas fa-code"></i><span>Clean Code</span></div>
+            <div class="deco-card"><i class="fas fa-rocket"></i><span>Fast Delivery</span></div>
+            <div class="deco-card"><i class="fas fa-paint-brush"></i><span>UI/UX Focus</span></div>
+            <div class="deco-card"><i class="fas fa-brain"></i><span>Problem Solver</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section skills" id="skills">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-num mono">02.</span>
+        <h2 class="section-title">Skills & Technologies</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="skills-categories scroll-reveal">
+        <div class="skill-category">
+          <h3 class="skill-cat-title"><i class="fas fa-laptop-code"></i> Frontend</h3>
+          <div class="skill-items">
+            <div class="skill-item" data-level="90"><span>HTML5 / CSS3</span><div class="skill-bar"><div class="skill-fill"></div></div></div>
+            <div class="skill-item" data-level="85"><span>JavaScript (ES6+)</span><div class="skill-bar"><div class="skill-fill"></div></div></div>
+            <div class="skill-item" data-level="75"><span>Responsive Design</span><div class="skill-bar"><div class="skill-fill"></div></div></div>
+            <div class="skill-item" data-level="70"><span>CSS Animations</span><div class="skill-bar"><div class="skill-fill"></div></div></div>
+            <div class="skill-item" data-level="65"><span>GitHub Pages</span><div class="skill-bar"><div class="skill-fill"></div></div></div>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h3 class="skill-cat-title"><i class="fas fa-server"></i> Backend & Data</h3>
+          <div class="skill-items">
+            <div class="skill-item" data-level="80"><span>Python</span><div class="skill-bar"><div class="skill-fill"></div></div></div>
+            <div class="skill-item" data-level="78"><span>MySQL (Advanced)</span><div class="skill-bar"><div class="skill-fill"></div></div></div>
+            <div class="skill-item" data-level="70"><span>Pandas / NumPy</span><div class="skill-bar"><div class="skill-fill"></div></div></div>
+            <div class="skill-item" data-level="65"><span>Matplotlib</span><div class="skill-bar"><div class="skill-fill"></div></div></div>
+            <div class="skill-item" data-level="60"><span>Microsoft Excel</span><div class="skill-bar"><div class="skill-fill"></div></div></div>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h3 class="skill-cat-title"><i class="fas fa-tools"></i> Tools & Languages</h3>
+          <div class="skill-items">
+            <div class="skill-item" data-level="85"><span>Git & GitHub</span><div class="skill-bar"><div class="skill-fill"></div></div></div>
+            <div class="skill-item" data-level="80"><span>C / Java</span><div class="skill-bar"><div class="skill-fill"></div></div></div>
+            <div class="skill-item" data-level="75"><span>VS Code / Google Colab</span><div class="skill-bar"><div class="skill-fill"></div></div></div>
+            <div class="skill-item" data-level="70"><span>Prompt Engineering</span><div class="skill-bar"><div class="skill-fill"></div></div></div>
+            <div class="skill-item" data-level="65"><span>Data Visualisation</span><div class="skill-bar"><div class="skill-fill"></div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="tech-badges scroll-reveal">
+        <span class="badge">C</span><span class="badge">Java</span><span class="badge">Python</span>
+        <span class="badge">MySQL</span><span class="badge">Pandas</span><span class="badge">NumPy</span>
+        <span class="badge">Matplotlib</span><span class="badge">Excel</span><span class="badge">Canva</span>
+        <span class="badge">OOP</span><span class="badge">DSA</span><span class="badge">DBMS</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section projects" id="projects">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-num mono">03.</span>
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="projects-grid">
+
+        <!-- ALGOREX -->
+        <div class="project-card scroll-reveal">
+          <div class="project-card-inner">
+            <div class="project-header">
+              <div class="project-icon"><i class="fas fa-graduation-cap"></i></div>
+              <div class="project-links">
+                <a href="https://github.com/omkarpriyadarsan/algorithm_learn" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://omkarpriyadarsu.github.io/algorithm_learn/" target="_blank" title="Live Demo"><i class="fas fa-external-link-alt"></i></a>
+              </div>
+            </div>
+            <h3 class="project-title">ALGOREX — Algorithm Learning Platform</h3>
+            <p class="project-desc">Browser-based educational platform visualising 6 fundamental algorithms (Bubble Sort, Merge Sort, 0/1 Knapsack, Fractional Knapsack, N-Queens, Binary Search) with step-by-step animated walkthroughs, complexity analysis panels, and pseudocode highlighting. Lighthouse score: 94/100.</p>
+            <div class="project-tech">
+              <span>HTML5</span><span>CSS3</span><span>JavaScript ES6+</span><span>GitHub Pages</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Portfolio -->
+        <div class="project-card scroll-reveal">
+          <div class="project-card-inner">
+            <div class="project-header">
+              <div class="project-icon"><i class="fas fa-robot"></i></div>
+              <div class="project-links">
+                <a href="https://github.com/omkarpriyadarsan" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+              </div>
+            </div>
+            <h3 class="project-title">AI-Powered Personal Portfolio</h3>
+            <p class="project-desc">Fully responsive personal portfolio website integrating the ChatGPT API for a conversational visitor assistant. Features clean UI/UX design, mobile-responsive layout, and an interactive AI chat component for visitor engagement.</p>
+            <div class="project-tech">
+              <span>HTML</span><span>CSS</span><span>JavaScript</span><span>ChatGPT API</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cognifyz -->
+        <div class="project-card scroll-reveal">
+          <div class="project-card-inner">
+            <div class="project-header">
+              <div class="project-icon"><i class="fas fa-briefcase"></i></div>
+              <div class="project-links">
+                <a href="https://github.com/omkarpriyadarsan" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+              </div>
+            </div>
+            <h3 class="project-title">Cognifyz Web Dev Internship Tasks</h3>
+            <p class="project-desc">Completed all three levels of Cognifyz Technologies Web Development Internship tasks — including interactive UI components, form validation, API integration, and dynamic JavaScript features. Deployed to GitHub Pages.</p>
+            <div class="project-tech">
+              <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>GitHub Pages</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Birthday Surprise -->
+        <div class="project-card scroll-reveal">
+          <div class="project-card-inner">
+            <div class="project-header">
+              <div class="project-icon"><i class="fas fa-gift"></i></div>
+              <div class="project-links">
+                <a href="https://github.com/omkarpriyadarsan" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+              </div>
+            </div>
+            <h3 class="project-title">Interactive Birthday Surprise Website</h3>
+            <p class="project-desc">Animated surprise webpage featuring countdown timers, music controls, personalised messages, and dynamic visual effects using CSS keyframe animations and JavaScript event listeners.</p>
+            <div class="project-tech">
+              <span>HTML</span><span>CSS</span><span>JavaScript</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="projects-cta scroll-reveal">
+        <a href="https://github.com/omkarpriyadarsan" target="_blank" id="githubLink2" class="btn btn-outline">
+          <i class="fab fa-github"></i> View All on GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section class="section certifications" id="certifications">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-num mono">04.</span>
+        <h2 class="section-title">Certifications</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="cert-grid">
+
+        <!-- IBM Python -->
+        <div class="cert-card scroll-reveal">
+          <div class="cert-card-inner">
+            <div class="cert-header">
+              <div class="cert-logo cert-ibm"><i class="fas fa-brain"></i></div>
+              <div class="cert-badge-wrap">
+                <span class="cert-badge">VERIFIED</span>
+              </div>
+            </div>
+            <h3 class="cert-title">Python for Data Science, AI & Development</h3>
+            <p class="cert-issuer"><i class="fas fa-building"></i> IBM / Coursera</p>
+            <p class="cert-date"><i class="fas fa-calendar-alt"></i> February 2026</p>
+            <p class="cert-desc">Covered Python fundamentals, data manipulation with Pandas, NumPy, Matplotlib, and introductory AI/ML concepts.</p>
+            <div class="cert-skills">
+              <span>Python</span><span>Pandas</span><span>NumPy</span><span>Matplotlib</span><span>ML Basics</span>
+            </div>
+            <div class="cert-actions">
+              <!-- Replace the href below with your actual Coursera certificate verify link -->
+              <a href="https://www.coursera.org/account/accomplishments/certificate/3SLKDHVL2KVR" target="_blank" class="btn btn-outline btn-sm cert-verify-btn">
+                <i class="fas fa-external-link-alt"></i> Verify Online
+              </a>
+              <!-- Replace with your actual IBM certificate PDF file name placed in the same folder -->
+              <a href="Python in data science IBM certificate.pdf" download="Python in data science IBM certificate.pdf" class="btn btn-primary btn-sm">
+                <i class="fas fa-download"></i> Download
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Meta MySQL -->
+        <div class="cert-card scroll-reveal">
+          <div class="cert-card-inner">
+            <div class="cert-header">
+              <div class="cert-logo cert-meta"><i class="fas fa-database"></i></div>
+              <div class="cert-badge-wrap">
+                <span class="cert-badge">VERIFIED</span>
+              </div>
+            </div>
+            <h3 class="cert-title">Advanced MySQL Topics</h3>
+            <p class="cert-issuer"><i class="fas fa-building"></i> Meta / Coursera</p>
+            <p class="cert-date"><i class="fas fa-calendar-alt"></i> May 2026</p>
+            <p class="cert-desc">Covered advanced database concepts including stored procedures, triggers, transactions, query optimisation, and window functions.</p>
+            <div class="cert-skills">
+              <span>MySQL</span><span>Stored Procedures</span><span>Triggers</span><span>Transactions</span>
+            </div>
+            <div class="cert-actions">
+              <!-- Replace with your actual Meta MySQL certificate verify link -->
+              <a href="https://www.coursera.org/account/accomplishments/certificate/XF0J7TRBR0EE" target="_blank" class="btn btn-outline btn-sm cert-verify-btn">
+                <i class="fas fa-external-link-alt"></i> Verify Online
+              </a>
+              <!-- Replace with your actual Meta MySQL certificate PDF file name -->
+              <a href="ADVANCED MYSQL COMPLETION CERTIFICATE.pdf" download="ADVANCED MYSQL COMPLETION CERTIFICATE.pdf" class="btn btn-primary btn-sm">
+                <i class="fas fa-download"></i> Download
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- IBM Cyber SEcurity Essentials -->
+        <div class="cert-card scroll-reveal">
+          <div class="cert-card-inner">
+            <div class="cert-header">
+              <div class="cert-logo cert-meta"><i class="fas fa-database"></i></div>
+              <div class="cert-badge-wrap">
+                <span class="cert-badge">VERIFIED</span>
+              </div>
+            </div>
+            <h3 class="cert-title">Cyber Security Essentials</h3>
+            <p class="cert-issuer"><i class="fas fa-building"></i> IBM / Coursera</p>
+            <p class="cert-date"><i class="fas fa-calendar-alt"></i> April 2026</p>
+            <p class="cert-desc">Covered core cybersecurity concepts including network security, cyber threats, risk management, data protection, and secure online practices.</p>
+            <div class="cert-skills">
+              <span>Cybersecurity Fundamentals</span><span>Network Security</span><span>Threat Analysis</span><span>Risk Management</span><span>Data Protection</span>
+            </div>
+            <div class="cert-actions">
+              <!-- Replace with your actual IBM Cyber SEcurity Essentials certificate verify link -->
+              <a href="https://www.coursera.org/account/accomplishments/certificate/4T635IL0FGM1" target="_blank" class="btn btn-outline btn-sm cert-verify-btn">
+                <i class="fas fa-external-link-alt"></i> Verify Online
+              </a>
+              <!-- Replace with your actual IBM Cyber SEcurity Essentials certificate PDF file name -->
+              <a href="IBM CYBER SECURITY ESSENTIALS.pdf" download="IBM CYBER SECURITY ESSENTIALS.pdf" class="btn btn-primary btn-sm">
+                <i class="fas fa-download"></i> Download
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Deloitte -->
+        <div class="cert-card scroll-reveal">
+          <div class="cert-card-inner">
+            <div class="cert-header">
+              <div class="cert-logo cert-deloitte"><i class="fas fa-chart-bar"></i></div>
+              <div class="cert-badge-wrap">
+                <span class="cert-badge">VERIFIED</span>
+              </div>
+            </div>
+            <h3 class="cert-title">Data Analytics Job Simulation</h3>
+            <p class="cert-issuer"><i class="fas fa-building"></i> Deloitte / Forage</p>
+            <p class="cert-date"><i class="fas fa-calendar-alt"></i> May 2026</p>
+            <p class="cert-desc">Completed practical tasks in data analysis and forensic technology; analysed real-world datasets and created visualisations in Microsoft Excel.</p>
+            <div class="cert-skills">
+              <span>Data Analysis</span><span>Excel</span><span>Forensic Tech</span><span>Business Reporting</span>
+            </div>
+            <div class="cert-actions">
+              <!-- Replace with your actual Forage/Deloitte certificate verify link -->
+              <a href="https://www.theforage.com/completion-certificates/9PBTqmSxAf6zZTseP/io9DzWKe3PTsiS6GG_9PBTqmSxAf6zZTseP_6a0193cd4a7d1234b16c386c_1778493720883_completion_certificate.pdf" target="_blank" class="btn btn-outline btn-sm cert-verify-btn">
+                <i class="fas fa-external-link-alt"></i> Verify Online
+              </a>
+              <!-- Replace with your actual Deloitte certificate PDF file name -->
+              <a href="Deloitte Certificate.pdf" download="Deloitte Certificate.pdf" class="btn btn-primary btn-sm">
+                <i class="fas fa-download"></i> Download
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Excel -->
+        <div class="cert-card scroll-reveal">
+          <div class="cert-card-inner">
+            <div class="cert-header">
+              <div class="cert-logo cert-excel"><i class="fas fa-file-excel"></i></div>
+              <div class="cert-badge-wrap">
+                <span class="cert-badge">VERIFIED</span>
+              </div>
+            </div>
+            <h3 class="cert-title">Introduction to Microsoft Excel</h3>
+            <p class="cert-issuer"><i class="fas fa-building"></i> Coursera / Freedom Learning Group</p>
+            <p class="cert-date"><i class="fas fa-calendar-alt"></i> July 2025</p>
+            <p class="cert-desc">Covered Excel fundamentals including formulas, functions, data organisation, pivot tables, and chart creation.</p>
+            <div class="cert-skills">
+              <span>Excel</span><span>Pivot Tables</span><span>VLOOKUP</span><span>Charts</span>
+            </div>
+            <div class="cert-actions">
+              <!-- Replace with your actual Coursera Excel certificate verify link -->
+              <a href="https://www.coursera.org/account/accomplishments/certificate/EHV6WO3FH5WY" target="_blank" class="btn btn-outline btn-sm cert-verify-btn">
+                <i class="fas fa-external-link-alt"></i> Verify Online
+              </a>
+              <!-- Replace with your actual Excel certificate PDF file name -->
+              <a href="intro to ms excel certificate.pdf" download="intro to ms excel certificate.pdf" class="btn btn-primary btn-sm">
+                <i class="fas fa-download"></i> Download
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-num mono">05.</span>
+        <h2 class="section-title">Contact Me</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info scroll-reveal">
+          <h3>Let's Build Something Amazing</h3>
+          <p>Have a project in mind, a collaboration idea, or just want to say hi? My inbox is always open. I'll get back to you as soon as possible!</p>
+          <div class="contact-details">
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+              <div>
+                <span class="mono" style="font-size:0.7rem;color:var(--accent);">EMAIL</span>
+                <p>omkarpriyadarsan2@gmail.com</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fas fa-phone"></i></div>
+              <div>
+                <span class="mono" style="font-size:0.7rem;color:var(--accent);">PHONE</span>
+                <p>
+                  <a href="tel:+918260706370" class="phone-link" id="phoneNumber" title="Tap to call">
+                    <i class="fas fa-phone-alt"></i> +91 8260706370
+                  </a>
+                  <button class="copy-phone-btn" id="copyPhoneBtn" title="Copy number">
+                    <i class="fas fa-copy"></i> <span class="copy-label">Copy</span>
+                  </button>
+                </p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fab fa-github"></i></div>
+              <div>
+                <span class="mono" style="font-size:0.7rem;color:var(--accent);">GITHUB</span>
+                <p><a href="https://github.com/omkarpriyadarsan" target="_blank" id="githubLink3">github.com/omkarpriyadarsu</a></p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fab fa-linkedin-in"></i></div>
+              <div>
+                <span class="mono" style="font-size:0.7rem;color:var(--accent);">LINKEDIN</span>
+                <p><a href="https://www.linkedin.com/in/omkar-priyadarsan-58b224309" target="_blank" id="linkedinLink2">linkedin.com/in/omkar-priyadarsan-58b224309</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap scroll-reveal">
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="form-group">
+              <label class="form-label mono" for="userName">YOUR NAME</label>
+              <input type="text" id="userName" name="from_name" class="form-input" placeholder="John Doe" required/>
+              <span class="form-error" id="nameError"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label mono" for="userEmail">YOUR EMAIL</label>
+              <input type="email" id="userEmail" name="from_email" class="form-input" placeholder="john@example.com" required/>
+              <span class="form-error" id="emailError"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label mono" for="userSubject">SUBJECT</label>
+              <input type="text" id="userSubject" name="subject" class="form-input" placeholder="Project Collaboration" required/>
+              <span class="form-error" id="subjectError"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label mono" for="userMessage">PURPOSE / MESSAGE</label>
+              <textarea id="userMessage" name="message" class="form-input form-textarea" placeholder="Tell me about your project or inquiry..." required></textarea>
+              <span class="form-error" id="messageError"></span>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
+              <span class="btn-text">Send Message</span>
+              <span class="btn-loader" style="display:none;"><i class="fas fa-spinner fa-spin"></i></span>
+              <i class="fas fa-paper-plane btn-icon"></i>
+            </button>
+            <div class="form-status" id="formStatus"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo glitch" data-text="OP">OP</div>
+      <p class="mono footer-copy">© <span id="year"></span> Omkar Priyadarsan. Built with <span class="accent-text">♥</span> & code.</p>
+      <div class="footer-socials">
+        <a href="https://github.com/omkarpriyadarsan" target="_blank" id="githubLink4"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/omkar-priyadarsan-58b224309" target="_blank" id="linkedinLink3"><i class="fab fa-linkedin-in"></i></a>
+        <a href="mailto:omkarpriyadarsan2@gmail.com"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
